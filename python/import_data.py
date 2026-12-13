@@ -1,9 +1,11 @@
-运行前准备：
+"""运行前准备：
 1. 安装 mysql-connector-python
 2. 确认 MySQL 服务已经启动
 3. 确认数据库 olist_analysis 已创建
 4. 确认 Raw 文件夹中存在 9 个 CSV 文件
 5. 配置环境变量 MYSQL_PASSWORD
+"""
+
 
 ##第一部分：导入库与基础配置
 import csv
@@ -12,7 +14,7 @@ from pathlib import Path
 import mysql.connector
 from mysql.connector import Error
 # 原始 CSV 数据文件夹
-DATA_DIR = Path(r"C:\GitHub\Olist_Ecommerce_Analytics\Raw")
+DATA_DIR = Path(r"C:\Users\宇宙碎片\Desktop\GitHub\Olist_Ecommerce_Analytics\Raw")
 # 数据库连接配置：密码已做保护
 DB_CONFIG = {
     "host": "localhost",
@@ -23,6 +25,7 @@ DB_CONFIG = {
 }
 # 每批导入的数据量
 BATCH_SIZE = 1000
+SKIP_NON_EMPTY_TABLES = True  # 已有数据的表跳过，避免重复导入
 
 ##第二部分：数据表配置
 # CSV 文件与 MySQL 数据表的对应关系
