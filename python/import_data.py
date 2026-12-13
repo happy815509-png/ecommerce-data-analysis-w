@@ -14,7 +14,7 @@ from pathlib import Path
 import mysql.connector
 from mysql.connector import Error
 # 原始 CSV 数据文件夹
-DATA_DIR = Path(r"C:\Users\宇宙碎片\Desktop\GitHub\Olist_Ecommerce_Analytics\Raw")
+DATA_DIR = Path(r"C:\GitHub\Olist_Ecommerce_Analytics\Raw")
 # 数据库连接配置：密码已做保护
 DB_CONFIG = {
     "host": "localhost",
